@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "head -n 80 wiki/index.md wiki/log.md"
+          }
+        ]
+      }
+    ]
+  }
+}

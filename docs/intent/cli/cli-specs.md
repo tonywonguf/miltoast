@@ -1,0 +1,24 @@
+# CLI Requirements
+
+- [x] **CLI-001**: When the local CLI starts, it shall warn on stderr that process exit loses all data.
+- [x] **CLI-002**: When the local CLI receives `create NAME DIMENSION METRIC` with metric `l2`, `cosine`, or `ip`, it shall invoke C core collection creation and print `ok` on success.
+- [x] **CLI-003**: When the local CLI receives `insert` or `replace` with collection, ID, and decimal vector components, it shall parse finite float32 components and invoke the matching C core mutation.
+- [x] **CLI-004**: When the local CLI receives `get NAME ID`, it shall print the stored vector's components with float32 round-trip formatting.
+- [x] **CLI-005**: When the local CLI receives `delete NAME ID`, it shall print whether the C core removed a record.
+- [x] **CLI-006**: When the local CLI receives `search NAME K COMPONENT...`, it shall print each ranked ID and distance followed by `end`.
+- [x] **CLI-007**: If a local CLI command has invalid syntax, invalid numeric input, or an unsupported operation, then it shall print an error on stderr and preserve the current session.
+- [x] **CLI-008**: If the C core returns an error to the local CLI, then the CLI shall print its status code on stderr and preserve the current session.
+- [x] **CLI-009**: When the local CLI receives `help`, it shall print the available command forms.
+- [x] **CLI-010**: When the local CLI receives `exit` or clean EOF, it shall release its C database and terminate successfully.
+- [x] **CLI-011**: If a local CLI input line exceeds 1 MiB, then it shall report the error without executing any part of that line and continue with the next line.
+- [x] **CLI-012**: If reading local CLI input fails, then the CLI shall report the error and terminate unsuccessfully.
+- [x] **CLI-013**: When the local CLI starts with `--db PATH`, it shall open or create a versioned persistent command journal at PATH and acquire an exclusive process lock; when `--db` is absent, the CLI shall retain volatile behavior.
+- [x] **CLI-014**: When a persistent CLI session completes a state-changing command, it shall append a checksummed journal frame and synchronize the journal before emitting that command's success output.
+- [x] **CLI-015**: When a persistent CLI session opens an existing journal, it shall replay every complete, checksum-valid command frame in order before reading user input.
+- [x] **CLI-016**: If a persistent CLI journal ends with an incomplete frame, then the CLI shall truncate the journal to the last complete frame before accepting input.
+- [x] **CLI-017**: If a persistent CLI journal has an invalid header, unsupported version, invalid complete frame, checksum mismatch, or command that cannot be replayed, then the CLI shall fail to open it without silently discarding journal contents.
+- [x] **CLI-018**: If a persistent CLI session cannot append or synchronize a state-changing command, then it shall emit no success output and terminate unsuccessfully.
+- [x] **CLI-019**: When the persistent CLI opens or creates a journal file, it shall restrict file permissions to owner read/write only.
+- [x] **CLI-020**: If another process holds the exclusive lock for a persistent CLI journal, then the CLI shall fail to open that journal.
+- [ ] **CLI-021**: When invoked as `miltoast serve --config PATH` with valid cluster configuration, the CLI shall start cluster server mode and shall not start the interactive shell.
+- [ ] **CLI-022**: If the server subcommand has missing configuration, conflicting or unknown arguments, or invalid cluster configuration, then the CLI shall fail before opening any listener.
